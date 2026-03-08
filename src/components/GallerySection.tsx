@@ -7,10 +7,12 @@ import crossfitImg from "@/assets/crossfit.jpg";
 import heroImg from "@/assets/hero-gym.jpg";
 
 const images = [
-  { src: cardioImg, alt: "Cardio Section", label: "Cardio Zone" },
-  { src: weightsImg, alt: "Weight Training Zone", label: "Weight Training" },
-  { src: crossfitImg, alt: "Crossfit Area", label: "CrossFit Area" },
-  { src: heroImg, alt: "Gym Interior", label: "Main Floor" },
+  { src: cardioImg, alt: "Cardio Section", label: "Cardio Zone", tall: true },
+  { src: weightsImg, alt: "Weight Training Zone", label: "Weight Training", tall: false },
+  { src: crossfitImg, alt: "Crossfit Area", label: "CrossFit Area", tall: true },
+  { src: heroImg, alt: "Gym Interior", label: "Main Floor", tall: false },
+  { src: weightsImg, alt: "Training Area", label: "Free Weights", tall: false },
+  { src: cardioImg, alt: "Cardio Equipment", label: "Treadmill Zone", tall: true },
 ];
 
 const GallerySection = () => {
@@ -25,34 +27,35 @@ const GallerySection = () => {
           viewport={{ once: true }}
           className="text-center mb-12"
         >
-          <h2 className="font-heading text-3xl md:text-5xl font-bold text-foreground">
-            Inside the <span className="text-gradient">Hub</span>
+          <h2 className="section-heading">
+            Inside the <span className="text-gradient">Club</span>
           </h2>
-          <p className="text-muted-foreground mt-3 font-body">World-class equipment. Hardcore atmosphere.</p>
+          <p className="section-subtext">World-class equipment. Hardcore atmosphere. Your second home.</p>
         </motion.div>
 
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
+        {/* Pinterest / Masonry Layout */}
+        <div className="masonry-grid">
           {images.map((img, i) => (
             <motion.div
               key={i}
-              initial={{ opacity: 0, scale: 0.9 }}
-              whileInView={{ opacity: 1, scale: 1 }}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: i * 0.1 }}
-              className={`relative rounded-xl overflow-hidden cursor-pointer group ${
-                i === 0 ? "lg:col-span-2 lg:row-span-2" : ""
-              } aspect-square`}
+              transition={{ delay: i * 0.08 }}
+              className="relative rounded-xl overflow-hidden cursor-pointer group"
               onClick={() => setSelected(i)}
             >
               <img
                 src={img.src}
                 alt={img.alt}
-                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                className={`w-full object-cover transition-transform duration-500 group-hover:scale-105 ${
+                  img.tall ? "h-72 md:h-96" : "h-48 md:h-64"
+                }`}
                 loading="lazy"
               />
               <div className="absolute inset-0 bg-primary/0 group-hover:bg-primary/10 transition-colors duration-300" />
               <div className="absolute bottom-0 left-0 right-0 p-3 bg-gradient-to-t from-background/80 to-transparent">
-                <p className="font-heading text-sm text-foreground">{img.label}</p>
+                <p className="font-heading text-sm text-foreground tracking-wider">{img.label}</p>
               </div>
             </motion.div>
           ))}

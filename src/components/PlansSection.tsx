@@ -11,7 +11,7 @@ const plans = [
     popular: false,
   },
   {
-    name: "Iron Premium",
+    name: "Galaxy Premium",
     duration: "3 Months",
     price: "2,499",
     features: [
@@ -47,12 +47,12 @@ const PlansSection = () => {
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center mb-12"
+          className="text-center mb-14"
         >
-          <h2 className="font-heading text-3xl md:text-5xl font-bold text-foreground">
-            Choose Your <span className="text-gradient">Plan</span>
+          <h2 className="section-heading">
+            Membership <span className="text-gradient">Plans</span>
           </h2>
-          <p className="text-muted-foreground mt-3 font-body">Invest in yourself. Pick the plan that fits your goals.</p>
+          <p className="section-subtext">Invest in yourself. Pick the plan that fits your goals.</p>
         </motion.div>
 
         <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
@@ -64,7 +64,7 @@ const PlansSection = () => {
               viewport={{ once: true }}
               transition={{ delay: i * 0.15 }}
               className={`glass-card rounded-2xl p-6 md:p-8 relative flex flex-col ${
-                plan.popular ? "border-primary/50 glow-border" : ""
+                plan.popular ? "border-primary/50 glow-border scale-[1.02]" : ""
               }`}
             >
               {plan.popular && (
@@ -73,12 +73,12 @@ const PlansSection = () => {
                 </div>
               )}
 
-              <h3 className="font-heading text-2xl font-bold text-foreground">{plan.name}</h3>
-              <p className="text-muted-foreground text-sm font-body mt-1">{plan.duration}</p>
+              <h3 className="font-heading text-3xl text-foreground">{plan.name}</h3>
+              <p className="text-muted-foreground text-sm font-sub font-semibold mt-1 uppercase tracking-wider">{plan.duration}</p>
 
               <div className="mt-6 mb-6">
-                <span className="text-muted-foreground text-sm">₹</span>
-                <span className="font-heading text-4xl md:text-5xl font-bold text-foreground">{plan.price}</span>
+                <span className="text-muted-foreground text-sm font-sub">₹</span>
+                <span className="font-heading text-5xl md:text-6xl text-foreground">{plan.price}</span>
               </div>
 
               <ul className="space-y-3 flex-1 mb-8">
