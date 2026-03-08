@@ -28,8 +28,8 @@ const Navbar = () => {
       }`}
     >
       <div className="container mx-auto flex items-center justify-between">
-        <a href="#home" className="font-heading text-2xl font-bold tracking-wider text-foreground">
-          IRON <span className="text-gradient">HUB</span>
+        <a href="#home" className="font-heading text-3xl font-bold tracking-widest text-foreground">
+          GALAXY <span className="text-gradient">FITNESS</span>
         </a>
 
         {/* Desktop Nav */}
@@ -38,7 +38,7 @@ const Navbar = () => {
             <a
               key={link.href}
               href={link.href}
-              className="font-body text-sm text-muted-foreground hover:text-primary transition-colors duration-200 uppercase tracking-wider"
+              className="font-sub text-sm text-muted-foreground hover:text-primary transition-colors duration-200 uppercase tracking-wider font-semibold"
             >
               {link.label}
             </a>
@@ -74,7 +74,7 @@ const Navbar = () => {
                   key={link.href}
                   href={link.href}
                   onClick={() => setIsOpen(false)}
-                  className="font-body text-foreground/80 hover:text-primary py-2 px-3 rounded-lg transition-colors uppercase tracking-wider text-sm"
+                  className="font-sub text-foreground/80 hover:text-primary py-2 px-3 rounded-lg transition-colors uppercase tracking-wider text-sm font-semibold"
                 >
                   {link.label}
                 </a>
